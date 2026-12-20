@@ -1,0 +1,111 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect AwoX mesh",
+        "description": "Where should the credentials of the mesh come from?",
+        "menu_options": {
+          "cloud": "Sign in with the AwoX/EGLO account",
+          "manual": "Enter the mesh credentials"
+        }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "description": "Needed to add the mesh key, for example.",
+        "menu_options": {
+          "cloud": "Sign in with the AwoX/EGLO account",
+          "manual": "Enter the mesh credentials"
+        }
+      },
+      "cloud": {
+        "title": "Sign in",
+        "description": "Sign in with the account of the AwoX or EGLO app. Home Assistant reads name, password and key of the mesh from the manufacturer's cloud. The account is not stored. Afterwards a lamp nearby is connected, which can take up to a minute.",
+        "data": {
+          "username": "Email",
+          "password": "Password of the app account"
+        }
+      },
+      "manual": {
+        "title": "Connect AwoX mesh",
+        "description": "Credentials of the mesh from the AwoX/EGLO app. A lamp nearby is connected to check them, which can take up to a minute.",
+        "data": {
+          "mesh_name": "Mesh name",
+          "mesh_password": "Mesh password",
+          "mesh_key": "Mesh key (optional)"
+        },
+        "data_description": {
+          "mesh_name": "Meshes in range are listed.",
+          "mesh_password": "Not the password of the app account, but the one of the mesh.",
+          "mesh_key": "Only needed to add lamps. It is the refresh_token in the cloud."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Credentials rejected",
+        "description": "The lamps of {mesh_name} reject the password.",
+        "data": {
+          "mesh_password": "Mesh password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to any lamp",
+      "invalid_auth": "The lamp rejects the mesh name or password",
+      "no_lamps": "No connectable Bluetooth adapter or proxy sees a lamp of this mesh. Shelly devices can only listen.",
+      "too_long": "At most 16 characters",
+      "unknown": "Unexpected error",
+      "cloud_login": "Email or password is wrong",
+      "cloud_error": "The AwoX cloud does not answer as expected or the account has no mesh"
+    },
+    "abort": {
+      "already_configured": "This mesh is already configured",
+      "reauth_successful": "Credentials updated",
+      "wrong_mesh": "These credentials belong to another mesh",
+      "reconfigure_successful": "Credentials updated",
+      "wrong_mesh_cloud": "The account has the meshes {found}, but this entry is for {mesh_name}. Choose \"Enter the mesh credentials\" instead and enter the mesh key there."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Add a lamp",
+        "description": "Only lamps that belong to no mesh can be added. Close the AwoX/EGLO app, switch off the power of the lamp for 15 seconds and submit right after switching it on again. The lamp is only visible for about a minute and a half."
+      },
+      "lamp": {
+        "title": "Choose lamp",
+        "description": "The chosen lamp becomes part of your mesh. Choose only your own lamps, those of neighbours may be listed too.",
+        "data": {
+          "address": "Lamp"
+        }
+      }
+    },
+    "error": {
+      "no_unpaired": "No lamp without a mesh found. Switch off its power again and submit right after switching it on.",
+      "pairing_failed": "The lamp was not added. Switch its power off and on and try again right away."
+    },
+    "abort": {
+      "lamp_added": "{lamp} was added. It can take a few minutes until it is available.",
+      "no_mesh_key": "The mesh key is missing. Choose Reconfigure in the menu of the integration and sign in with the AwoX/EGLO account."
+    }
+  },
+  "entity": {
+    "light": {
+      "lamp": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Off",
+              "candle": "Candle",
+              "color_loop": "Color loop",
+              "program_1": "Color program 1",
+              "program_2": "Color program 2",
+              "program_3": "Color program 3",
+              "program_4": "Color program 4",
+              "program_5": "Color program 5",
+              "program_6": "Color program 6"
+            }
+          }
+        }
+      }
+    }
+  }
+}

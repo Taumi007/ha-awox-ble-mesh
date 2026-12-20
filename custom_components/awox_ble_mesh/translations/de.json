@@ -1,0 +1,111 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AwoX-Mesh verbinden",
+        "description": "Woher sollen die Zugangsdaten des Mesh kommen?",
+        "menu_options": {
+          "cloud": "Mit AwoX-/EGLO-Konto anmelden",
+          "manual": "Mesh-Daten selbst eingeben"
+        }
+      },
+      "reconfigure": {
+        "title": "Zugangsdaten ändern",
+        "description": "Zum Beispiel, um den Mesh-Schlüssel zu ergänzen.",
+        "menu_options": {
+          "cloud": "Mit AwoX-/EGLO-Konto anmelden",
+          "manual": "Mesh-Daten selbst eingeben"
+        }
+      },
+      "cloud": {
+        "title": "Anmelden",
+        "description": "Melde dich mit dem Konto der AwoX- oder EGLO-App an. Home Assistant liest Name, Passwort und Schlüssel des Mesh aus der Cloud des Herstellers. Das Konto wird nicht gespeichert. Danach wird kurz eine Lampe in der Nähe verbunden, das kann bis zu einer Minute dauern.",
+        "data": {
+          "username": "E-Mail",
+          "password": "Passwort des App-Kontos"
+        }
+      },
+      "manual": {
+        "title": "AwoX-Mesh verbinden",
+        "description": "Zugangsdaten des Mesh aus der AwoX-/EGLO-App. Zur Prüfung wird kurz eine Lampe in der Nähe verbunden, das kann bis zu einer Minute dauern.",
+        "data": {
+          "mesh_name": "Mesh-Name",
+          "mesh_password": "Mesh-Passwort",
+          "mesh_key": "Mesh-Schlüssel (optional)"
+        },
+        "data_description": {
+          "mesh_name": "Gefundene Netze stehen in der Liste.",
+          "mesh_password": "Nicht das Passwort des App-Kontos, sondern das des Mesh.",
+          "mesh_key": "Nur zum Einbinden von Lampen nötig. In der Cloud heißt er refresh_token."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zugangsdaten abgelehnt",
+        "description": "Die Lampen von {mesh_name} lehnen das Passwort ab.",
+        "data": {
+          "mesh_password": "Mesh-Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Lampe konnte verbunden werden",
+      "invalid_auth": "Die Lampe lehnt Mesh-Name oder Passwort ab",
+      "no_lamps": "Kein verbindungsfähiger Bluetooth-Adapter oder Proxy sieht eine Lampe dieses Mesh. Shelly-Geräte können nur mithören.",
+      "too_long": "Höchstens 16 Zeichen",
+      "unknown": "Unerwarteter Fehler",
+      "cloud_login": "E-Mail oder Passwort ist falsch",
+      "cloud_error": "Die AwoX-Cloud antwortet nicht wie erwartet, oder das Konto hat kein Mesh"
+    },
+    "abort": {
+      "already_configured": "Dieses Mesh ist bereits eingerichtet",
+      "reauth_successful": "Zugangsdaten aktualisiert",
+      "wrong_mesh": "Diese Zugangsdaten gehören zu einem anderen Mesh",
+      "reconfigure_successful": "Zugangsdaten aktualisiert",
+      "wrong_mesh_cloud": "Das Konto hat die Meshes {found}, dieser Eintrag gehört aber zu {mesh_name}. Wähle stattdessen „Mesh-Daten selbst eingeben“ und trage dort den Mesh-Schlüssel ein."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lampe einbinden",
+        "description": "Einbinden lassen sich nur Lampen, die zu keinem Mesh gehören. Schließe die AwoX-/EGLO-App, mach die Lampe 15 Sekunden stromlos und sende dieses Formular direkt nach dem Einschalten ab. Die Lampe ist nur etwa eineinhalb Minuten lang sichtbar."
+      },
+      "lamp": {
+        "title": "Lampe auswählen",
+        "description": "Die gewählte Lampe wird Teil deines Mesh. Wähle nur eigene Lampen, es können auch welche von Nachbarn in der Liste stehen.",
+        "data": {
+          "address": "Lampe"
+        }
+      }
+    },
+    "error": {
+      "no_unpaired": "Keine Lampe ohne Mesh gefunden. Mach sie noch einmal stromlos und sende direkt nach dem Einschalten ab.",
+      "pairing_failed": "Die Lampe wurde nicht eingebunden. Schalte ihren Strom aus und ein und versuche es gleich noch einmal."
+    },
+    "abort": {
+      "lamp_added": "{lamp} wurde eingebunden. Es kann ein paar Minuten dauern, bis sie verfügbar ist.",
+      "no_mesh_key": "Der Mesh-Schlüssel fehlt. Wähle im Menü der Integration „Neu konfigurieren“ und melde dich mit dem AwoX-/EGLO-Konto an."
+    }
+  },
+  "entity": {
+    "light": {
+      "lamp": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Aus",
+              "candle": "Kerze",
+              "color_loop": "Farbwechsel",
+              "program_1": "Farbprogramm 1",
+              "program_2": "Farbprogramm 2",
+              "program_3": "Farbprogramm 3",
+              "program_4": "Farbprogramm 4",
+              "program_5": "Farbprogramm 5",
+              "program_6": "Farbprogramm 6"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "domain": "awox_ble_mesh",
+  "name": "AwoX BLE Mesh",
+  "codeowners": [
+    "@Taumi007"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/Taumi007/ha-awox-ble-mesh",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Taumi007/ha-awox-ble-mesh/issues",
+  "loggers": [
+    "custom_components.awox_ble_mesh"
+  ],
+  "requirements": [],
+  "version": "0.5.0b1"
+}

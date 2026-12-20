@@ -1,0 +1,54 @@
+name: Release
+
+# Every push to main publishes the version in manifest.json, once.
+# Versions like 0.5.0b1 or 1.0.0rc1 become pre-releases (HACS: "Show beta versions").
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  release:
+    needs: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: echo "version=$(jq -r .version custom_components/awox_ble_mesh/manifest.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v${VERSION}"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag exists already, nothing to do"
+            exit 0
+          fi
+          prerelease=""
+          if [[ "$VERSION" =~ (a|b|rc|dev)[0-9]*$ ]]; then
+            prerelease="--prerelease"
+          fi
+          (cd custom_components/awox_ble_mesh && zip -qr "$GITHUB_WORKSPACE/awox_ble_mesh.zip" . -x "__pycache__/*")
+          gh release create "$tag" awox_ble_mesh.zip \
+            --target "$GITHUB_SHA" \
+            --title "$tag" \
+            --generate-notes \
+            $prerelease
